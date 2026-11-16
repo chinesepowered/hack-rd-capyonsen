@@ -1,0 +1,57 @@
+{
+  "private": true,
+  "name": "capybara-onsen",
+  "version": "0.1.0",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "build": "vite build",
+    "type-check": "tsc --build",
+    "lint": "eslint \"src/**/*.{ts,tsx}\" \"harness/**/*.{ts,tsx}\" \"tests/**/*.ts\" && node scripts/check-text.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "harness": "node harness/start.ts",
+    "check": "pnpm type-check && pnpm lint && pnpm test && pnpm build",
+    "prettier": "prettier --write .",
+    "devvit:login": "devvit login",
+    "devvit:playtest": "devvit playtest",
+    "devvit:upload": "devvit upload",
+    "devvit:publish": "devvit publish"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@devvit/analytics": "0.15.3",
+    "@devvit/start": "0.15.3",
+    "@devvit/web": "0.15.3",
+    "@hono/node-server": "2.1.6",
+    "devvit": "0.15.3",
+    "hono": "4.13.17",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.63.0",
+    "@sinonjs/fake-timers": "15.5.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "^24.13.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/sinonjs__fake-timers": "15.0.1",
+    "@vitejs/plugin-react": "6.3.0",
+    "eslint": "10.14.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.7",
+    "globals": "17.14.0",
+    "prettier": "3.9.10",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.22.4",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2",
+    "vite": "8.3.7",
+    "vitest": "5.1.0"
+  }
+}

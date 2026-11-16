@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Capybara Onsen harness</title>
+    <link rel="stylesheet" href="./shell.css" />
+  </head>
+  <body>
+    <aside class="panel" aria-label="Harness controls">
+      <h1>Onsen harness</h1>
+      <p class="muted">Local stand-in for Reddit. Same app code, fake platform.</p>
+
+      <label class="field">Player
+        <select id="user">
+          <option value="alice">u/pebble_friend</option>
+          <option value="bob">u/steam_puff</option>
+          <option value="carol">u/warm_towel</option>
+          <option value="keeper">u/onsen_keeper (mod)</option>
+          <option value="anon">Logged out</option>
+        </select>
+      </label>
+
+      <label class="field">View
+        <select id="device">
+          <option value="phone">Phone 390 x 844</option>
+          <option value="desktop">Desktop 1280 x 800</option>
+        </select>
+      </label>
+
+      <section>
+        <h2>Clock (UTC)</h2>
+        <p id="clock" class="mono">...</p>
+        <div class="row">
+          <button id="hour">+1 hour</button>
+          <button id="nextday">Next day 00:00</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Platform</h2>
+        <div class="col">
+          <button id="scheduler">Run midnight scheduler</button>
+          <button id="menu-daily">Mod menu: open today's spring</button>
+          <button id="menu-community">Mod menu: post a community spring</button>
+          <button id="seed">Seed 4 community springs</button>
+          <button id="reset" class="danger">Reset all data</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Posts</h2>
+        <ol id="posts" class="list"></ol>
+      </section>
+
+      <section>
+        <h2>Events</h2>
+        <ol id="events" class="list mono small"></ol>
+      </section>
+    </aside>
+
+    <main class="feed">
+      <article class="post" id="post">
+        <header class="post-head">
+          <span class="sub">r/CapybaraOnsen</span>
+          <span class="muted">Posted by u/capybara-onsen</span>
+          <h2 id="post-title">No post yet. Run the midnight scheduler.</h2>
+        </header>
+        <div class="inline-frame">
+          <iframe id="inline" title="Inline post" src="about:blank"></iframe>
+        </div>
+        <footer class="post-foot">
+          <h3>Comments</h3>
+          <ol id="comments" class="comments"></ol>
+        </footer>
+      </article>
+    </main>
+
+    <div id="modal" class="modal" hidden>
+      <div class="modal-box" id="modal-box">
+        <button id="close" class="close" aria-label="Close expanded view">Close</button>
+        <iframe id="expanded" title="Expanded post" src="about:blank"></iframe>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script type="module" src="./shell.ts"></script>
+  </body>
+</html>

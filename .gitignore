@@ -1,0 +1,12 @@
+node_modules
+.DS_Store
+dist
+.env
+.env.*
+!.env.example
+coverage
+test-results
+playwright-report
+.harness-data
+demo/work
+*.log
