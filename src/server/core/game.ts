@@ -378,7 +378,7 @@ export async function handleComment(): Promise<CommentResponse> {
   try {
     const comment = await reddit.submitComment({ id: parent, text: result.shareLine, runAs: 'USER' });
     await savePlay(post.postId, player.userId, { ...play, commented: true });
-    return { ok: true, commentId: comment.id };
+    return { ok: true, commentId: comment.id, url: comment.url || null };
   } catch (error) {
     console.error('Comment failed', error);
     throw new HttpError(500, 'Reddit did not take the comment. Try again in a moment.');

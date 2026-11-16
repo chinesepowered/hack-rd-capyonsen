@@ -321,8 +321,9 @@ export function App() {
             countsForStreak={init.countsForStreak}
             onComment={async () => {
               try {
-                await api.comment();
+                const res = await api.comment();
                 showToast({ text: 'Your result is in the comments.', appearance: 'success' });
+                return res.url;
               } catch (e) {
                 showToast(e instanceof Error ? e.message : 'Could not comment right now.');
                 throw e;

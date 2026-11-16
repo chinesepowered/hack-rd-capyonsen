@@ -291,15 +291,26 @@ button:disabled {
   padding: 8px 12px 10px;
 }
 .board-area {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-height: 160px;
   position: relative;
 }
+/* Only the wish list gives way when a screen is too short: the board keeps its 44 px seats. */
 .side {
-  flex: none;
+  flex: 0 1 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+.side > * {
+  flex: none;
+}
+.side > .wishes {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 .play.is-wide {
   flex-direction: row;
@@ -532,7 +543,7 @@ button:disabled {
 .token.is-highlighted .token-art {
   animation: hop 0.6s ease 2;
 }
-.token.is-dimmed {
+.token.is-dimmed .token-art {
   opacity: 0.4;
 }
 .token.is-lifted {
@@ -572,15 +583,22 @@ button:disabled {
   font-weight: 600;
   color: var(--ink-soft);
 }
+.deck {
+  position: relative;
+}
 .deck-return {
-  border: 0;
+  position: absolute;
+  right: 8px;
+  top: -24px;
+  z-index: 6;
+  border: 2px solid var(--wood-dark);
   background: var(--paper);
   border-radius: 999px;
-  padding: 2px 10px;
-  font-size: 12.5px;
+  padding: 0 14px;
+  font-size: 13.5px;
   font-weight: 650;
-  min-height: 28px;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+  min-height: 44px;
+  box-shadow: 0 2px 0 #b99366;
 }
 .deck-guests {
   display: flex;
@@ -668,10 +686,14 @@ button:disabled {
 }
 .wish-list {
   list-style: none;
-  margin: 0;
-  padding: 0;
+  /* Room for the active wish's glow inside the scroll box. */
+  margin: -3px;
+  padding: 3px;
   display: grid;
   gap: 4px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .wish {
   width: 100%;
@@ -683,17 +705,35 @@ button:disabled {
   background: #fffdf8;
   border: 2px solid #efe0c7;
   border-radius: 11px;
-  padding: 4px 8px;
+  padding: 3px 8px;
   font-size: 14.5px;
   line-height: 1.25;
-  min-height: 36px;
+  min-height: 44px;
   transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
-.wishes.is-compact .wish {
-  font-size: 13.5px;
-  padding: 2px 7px;
-  min-height: 32px;
-  gap: 6px;
+.wishes.is-two-col .wish-list {
+  grid-template-columns: 1fr 1fr;
+}
+.wishes.is-two-col .wish {
+  position: relative;
+  grid-template-columns: 15px 1fr;
+  gap: 5px;
+  padding: 3px 17px 3px 6px;
+  font-size: 13px;
+  line-height: 1.22;
+}
+.wishes.is-two-col .wish-icon svg {
+  width: 15px;
+  height: 15px;
+}
+.wishes.is-two-col .wish-state {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+}
+.wishes.is-two-col .wish-state svg {
+  width: 14px;
+  height: 14px;
 }
 .wish-icon {
   color: var(--ink-soft);
@@ -1030,7 +1070,7 @@ button:disabled {
   border: 1px solid #e2c9a3;
 }
 .segmented button {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 12px;
   border: 0;
   border-radius: 11px;

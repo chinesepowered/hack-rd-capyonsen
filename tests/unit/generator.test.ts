@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { DAY_MS, dateKeyFromMs, msFromDateKey, weekdayFromKey } from '../../src/shared/dates';
 import { DAY_PLANS, generateDaily, trueWishes } from '../../src/shared/generator';
-import { buildBoard, seatCount } from '../../src/shared/layout';
+import { buildBoard, LAYOUT_PRESETS, seatCount } from '../../src/shared/layout';
+import { difficultyFor } from '../../src/shared/scoring';
 import { compile, countSolutions, isValidFull, rate, seatsToPlacement } from '../../src/shared/solver';
 import { wishStatus } from '../../src/shared/wishes';
 
@@ -45,19 +46,28 @@ describe('daily generator', () => {
     }
   });
 
-  it('gets harder from Monday to Saturday on average', () => {
+  it('gets harder every day from Monday to Saturday and mostly earns the day label', () => {
     const many = Array.from({ length: 42 }, (_, i) => dateKeyFromMs(msFromDateKey(START) + i * DAY_MS));
-    const avg = (wd: number): number => {
-      const scores = many
-        .filter((k) => weekdayFromKey(k) === wd)
-        .map((k) => generateDaily(k).rating.score);
-      return scores.reduce((a, b) => a + b, 0) / scores.length;
-    };
-    const monday = avg(1);
-    const wednesday = avg(3);
-    const saturday = avg(6);
-    expect(wednesday).toBeGreaterThan(monday);
-    expect(saturday).toBeGreaterThan(wednesday);
+    const averages: number[] = [];
+    let labelled = 0;
+    let total = 0;
+    for (let wd = 1; wd <= 6; wd++) {
+      const runs = many.filter((k) => weekdayFromKey(k) === wd).map((k) => generateDaily(k));
+      averages.push(runs.reduce((sum, g) => sum + g.rating.score, 0) / runs.length);
+      for (const g of runs) {
+        total++;
+        if (difficultyFor(g.rating).label === DAY_PLANS[wd]?.label) labelled++;
+      }
+    }
+    for (let i = 1; i < averages.length; i++) expect(averages[i]).toBeGreaterThan(averages[i - 1] ?? 0);
+    expect(labelled / total).toBeGreaterThan(0.85);
+  });
+
+  it('only uses layouts with five to nine seats', () => {
+    for (const layout of LAYOUT_PRESETS) {
+      expect(seatCount(layout)).toBeGreaterThanOrEqual(5);
+      expect(seatCount(layout)).toBeLessThanOrEqual(9);
+    }
   });
 
   it('only lists wishes that are true for the seating', () => {

@@ -231,7 +231,7 @@ export function poolIndexOf(layout: readonly PoolSpec[], id: PoolId): number {
   return layout.findIndex((p) => p.id === id);
 }
 
-/** Pool layouts used by the generator and offered in the spring builder. */
+/** Pool layouts used by the generator and offered in the spring builder (5 to 9 seats). */
 export const LAYOUT_PRESETS: readonly PoolSpec[][] = [
   [
     { id: 'hot', size: 3 },
@@ -302,29 +302,6 @@ export const LAYOUT_PRESETS: readonly PoolSpec[][] = [
     { id: 'hot', size: 3 },
     { id: 'warm', size: 3 },
     { id: 'yuzu', size: 3 },
-  ],
-  [
-    { id: 'hot', size: 4 },
-    { id: 'warm', size: 4 },
-    { id: 'little', size: 2 },
-  ],
-  [
-    { id: 'hot', size: 4 },
-    { id: 'warm', size: 2 },
-    { id: 'yuzu', size: 2 },
-    { id: 'little', size: 2 },
-  ],
-  [
-    { id: 'hot', size: 3 },
-    { id: 'warm', size: 3 },
-    { id: 'yuzu', size: 2 },
-    { id: 'little', size: 2 },
-  ],
-  [
-    { id: 'hot', size: 4 },
-    { id: 'warm', size: 3 },
-    { id: 'yuzu', size: 2 },
-    { id: 'little', size: 2 },
   ],
 ];
 

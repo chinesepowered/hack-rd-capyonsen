@@ -110,7 +110,7 @@ export function InlineView() {
       </div>
 
       <button type="button" className="btn btn-primary btn-big" onClick={open} disabled={!data && !failed}>
-        {result ? 'See your soak' : 'Open the onsen'}
+        Open the onsen
       </button>
       <p className="sr-only">Signed in as {context.username ?? 'a guest'}.</p>
     </div>

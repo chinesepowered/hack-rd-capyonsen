@@ -71,7 +71,7 @@ function isStart(v: unknown): v is StartResponse {
   return hasKeys(v, ['startedAt']);
 }
 function isComment(v: unknown): v is CommentResponse {
-  return hasKeys(v, ['ok', 'commentId']);
+  return hasKeys(v, ['ok', 'commentId', 'url']);
 }
 function isSprings(v: unknown): v is SpringsResponse {
   return hasKeys(v, ['springs', 'sort']);

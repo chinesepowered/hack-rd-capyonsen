@@ -50,8 +50,11 @@ function subredditName(): string {
 }
 
 function commentObject(comment: FakeComment) {
+  const permalink = `/r/${subredditName()}/comments/${comment.postId.replace(/^t3_/, '')}/comment/${comment.id.replace(/^t1_/, '')}/`;
   return {
     id: comment.id,
+    permalink,
+    url: `https://www.reddit.com${permalink}`,
     body: comment.text,
     authorName: comment.author,
     async distinguish(makeSticky?: boolean): Promise<void> {

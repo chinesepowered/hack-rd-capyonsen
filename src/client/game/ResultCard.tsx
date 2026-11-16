@@ -2,7 +2,7 @@
 // separate, clearly labeled buttons for commenting and subscribing.
 
 import { useState } from 'react';
-import { showToast } from '@devvit/web/client';
+import { navigateTo, showToast } from '@devvit/web/client';
 import type { ClockInfo, MeInfo, PostInfo, ResultInfo } from '../../shared/api';
 import { formatDuration, hintsPhrase, ordinal } from '../../shared/scoring';
 import { BuildIcon, ClockIcon, FlameIcon, LanternIcon, OnsenMark, PawIcon, RankIcon, SpringsIcon } from '../art/icons';
@@ -17,7 +17,8 @@ type Props = {
   skewMs: number;
   subredditName: string;
   countsForStreak: boolean;
-  onComment: () => Promise<void>;
+  /** Posts the share line as a comment; resolves to the comment's URL. */
+  onComment: () => Promise<string | null>;
   onSubscribe: () => Promise<void>;
   onLogin: () => void;
   onSprings: () => void;
@@ -29,6 +30,7 @@ export function ResultCard(props: Props) {
   const { post, result, me, clock, subredditName, countsForStreak } = props;
   const [commenting, setCommenting] = useState(false);
   const [commented, setCommented] = useState(result.commented);
+  const [commentUrl, setCommentUrl] = useState<string | null>(null);
   const [subscribing, setSubscribing] = useState(false);
   const [subscribed, setSubscribed] = useState(me.subscribed);
   const left = useCountdown(clock.nextResetAt, props.skewMs);
@@ -58,7 +60,7 @@ export function ResultCard(props: Props) {
   const comment = async (): Promise<void> => {
     setCommenting(true);
     try {
-      await props.onComment();
+      setCommentUrl(await props.onComment());
       setCommented(true);
     } finally {
       setCommenting(false);
@@ -155,6 +157,11 @@ export function ResultCard(props: Props) {
                 {commented ? 'Result commented' : commenting ? 'Commenting...' : `Comment my result as u/${me.username ?? 'you'}`}
               </button>
               {!commented && <p className="fine">Posts the line above as a reply in this post's comments, from your account.</p>}
+              {commentUrl && (
+                <button type="button" className="link-btn" onClick={() => navigateTo(commentUrl)}>
+                  See your comment
+                </button>
+              )}
               {!subscribed && (
                 <button type="button" className="btn btn-secondary" disabled={subscribing} onClick={() => void subscribe()}>
                   {subscribing ? 'Subscribing...' : `Subscribe to r/${subredditName} for tomorrow's spring`}

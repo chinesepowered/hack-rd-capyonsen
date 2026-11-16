@@ -27,9 +27,10 @@ wish lights up when it comes true and gets a gentle outline if you break it. Whe
 happy, the capybaras close their eyes and soak, and one result card shows your time, moves,
 hints, rank among the day's solvers and streak, with a button to comment your result.
 
-Monday is gentle and the week climbs to a fiendish Saturday. Every daily spring has exactly one
-solution and can be reasoned out without guessing; a solver checks both before posting.
-First-timers get a thirty-second tutorial spring, and logged-out visitors can play everything.
+Monday is Gentle and each day climbs a step (Easy, Medium, Tricky, Hard) to a Fiendish Saturday.
+Every daily spring has exactly one solution and can be reasoned out without guessing; a solver
+checks both before posting. First-timers get a thirty-second tutorial spring, and logged-out
+visitors can play everything.
 
 Sunday belongs to the community. Players build springs from the same pools, guests and wishes,
 and the solver says live whether a spring has no solution, several, or exactly one, and how

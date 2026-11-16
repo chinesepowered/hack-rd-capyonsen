@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { dailyPost, gameUrl, inlineUrl, openDaily, reset, setClock, solution, solveAll, state } from './harness';
 
 test.beforeEach(async ({ request }) => {
@@ -43,24 +43,63 @@ test('logged-out players can play, then keep the result after logging in', async
   expect(s.events.some((e) => e.kind === 'post.created')).toBe(true);
 });
 
+/** Checks that play fits: no page scrolling, the board never runs into the wishes, 44 px targets. */
+async function expectFits(page: Page, wishListMayScroll: boolean): Promise<void> {
+  const m = await page.evaluate(() => {
+    const app = document.querySelector('.app');
+    const area = document.querySelector('.board-area')?.getBoundingClientRect();
+    const board = document.querySelector('.board')?.getBoundingClientRect();
+    const side = document.querySelector('.side')?.getBoundingClientRect();
+    const list = document.querySelector('.wish-list');
+    const wide = document.querySelector('.play.is-wide') !== null;
+    return {
+      doc: document.documentElement.scrollHeight - window.innerHeight,
+      app: app ? app.scrollHeight - app.clientHeight : 0,
+      boardPastArea: board && area ? board.bottom - area.bottom : 0,
+      sideOverArea: !wide && side && area ? area.bottom - side.top : 0,
+      listScroll: list ? list.scrollHeight - list.clientHeight : 0,
+      sizes: [...document.querySelectorAll('.token, .seat-empty, .ctl, .icon-btn, .wish')].map((el) => {
+        const r = el.getBoundingClientRect();
+        return Math.min(r.width, r.height);
+      }),
+    };
+  });
+  expect(m.doc).toBeLessThanOrEqual(1);
+  expect(m.app).toBeLessThanOrEqual(1);
+  expect(m.boardPastArea).toBeLessThanOrEqual(1);
+  expect(m.sideOverArea).toBeLessThanOrEqual(0);
+  if (!wishListMayScroll) expect(m.listScroll).toBeLessThanOrEqual(1);
+  expect(m.sizes.length).toBeGreaterThan(10);
+  for (const size of m.sizes) expect(size).toBeGreaterThanOrEqual(43.5);
+}
+
 test('Saturday fits the viewport with no scrolling and 44px targets', async ({ page, request }) => {
   await setClock(request, '2026-12-12T09:00:00Z');
   const post = await dailyPost(request);
   await openDaily(page, post, 'alice');
-  const scroll = await page.evaluate(() => {
-    const el = document.querySelector('.app');
-    return { doc: document.documentElement.scrollHeight - window.innerHeight, app: el ? el.scrollHeight - el.clientHeight : 0 };
-  });
-  expect(scroll.doc).toBeLessThanOrEqual(1);
-  expect(scroll.app).toBeLessThanOrEqual(1);
-  const sizes = await page.locator('.token, .seat-empty, .ctl, .icon-btn').evaluateAll((els) =>
-    els.map((el) => {
-      const r = el.getBoundingClientRect();
-      return Math.min(r.width, r.height);
-    })
-  );
-  expect(sizes.length).toBeGreaterThan(10);
-  for (const size of sizes) expect(size).toBeGreaterThanOrEqual(43.5);
+  await expectFits(page, false);
+});
+
+test('the busiest Saturday, nine guests and nine wishes, fits too', async ({ page, request }) => {
+  await setClock(request, '2026-12-05T09:00:00Z');
+  const post = await dailyPost(request);
+  await openDaily(page, post, 'alice');
+  await expect(page.locator('.wish')).toHaveCount(9);
+  await expect(page.locator('.deck [data-guest]')).toHaveCount(9);
+  await expectFits(page, false);
+});
+
+test('on a shorter phone only the wish list scrolls and nothing overlaps', async ({ page, request }, testInfo) => {
+  test.skip(testInfo.project.name !== 'phone', 'phone sizes only');
+  await page.setViewportSize({ width: 390, height: 700 });
+  await setClock(request, '2026-12-05T09:00:00Z');
+  const post = await dailyPost(request);
+  await openDaily(page, post, 'alice');
+  await expectFits(page, true);
+  const last = page.locator('.wish').last();
+  await last.scrollIntoViewIfNeeded();
+  await last.click();
+  await expect(last).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('keyboard players can seat guests', async ({ page, request }) => {

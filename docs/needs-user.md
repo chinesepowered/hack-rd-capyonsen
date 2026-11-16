@@ -20,7 +20,7 @@ tested in the local harness.
   3. Solve the daily spring (drag and tap), use a hint, check the result card.
   4. "Comment my result": during playtest Reddit posts `runAs: 'USER'` comments from the app
      account unless you (the app owner) press it. It should appear as a reply under the pinned
-     "Soak results go in the replies" comment.
+     "Soak results go in the replies" comment, and "See your comment" should open it.
   5. "Subscribe": same playtest rule as comments.
   6. Moderator menu (subreddit three-dot menu): "Capybara Onsen: open today's spring now" and
      "Capybara Onsen: post a community spring now" (needs at least one community spring).
@@ -42,7 +42,7 @@ tested in the local harness.
   Discord.
 - [ ] **Publish for review** with `pnpm devvit:publish` once playtesting looks right. User
   actions (comment and subscribe as the player) only work for everyone after approval.
-- [ ] **Video.** Upload `demo/video.mp4` (1:30, 1920x1080, H.264) to YouTube or Vimeo and paste the
+- [ ] **Video.** Upload `demo/video.mp4` (1:24, 1920x1080, H.264) to YouTube or Vimeo and paste the
   link into Devpost.
 - [ ] **Devpost.** Paste the name, tagline, description and "built with" list from
   `docs/devpost.md`, add the six images from `docs/screenshots/`, link the repository and the
@@ -51,8 +51,11 @@ tested in the local harness.
 
 ### Things only a real Reddit session can confirm
 
-- The expanded view's real height on iOS and Android. The layout fits 390x844 with no
-  scrolling and adapts to shorter screens, but Reddit's own top bar size varies by app version.
+- The expanded view's real height on iOS and Android. Play fits 390x844 with no scrolling, even
+  on the busiest Saturday (nine guests, nine wishes). Inside the Reddit app the view is shorter
+  (Reddit's bar, the status bar), so on such screens the wish list scrolls inside its panel while
+  the board keeps its 44 px seats; nothing overlaps (tested down to 390x640). Check how it feels
+  on a real phone, especially a Saturday.
 - Dark mode: the app keeps its warm light palette on purpose; the post's loading background is
   set for both modes (`#F4E7D2` light, `#2B2420` dark).
 - Lighthouse score of the inline view (Reddit asks for above 80). The inline entry is small

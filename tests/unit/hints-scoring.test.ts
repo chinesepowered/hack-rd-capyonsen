@@ -100,6 +100,10 @@ describe('scoring', () => {
 
   it('labels difficulty', () => {
     expect(difficultyFor({ score: 5 }).label).toBe('Gentle');
+    expect(difficultyFor({ score: 14 }).label).toBe('Easy');
+    expect(difficultyFor({ score: 20 }).label).toBe('Medium');
+    expect(difficultyFor({ score: 30 }).label).toBe('Tricky');
+    expect(difficultyFor({ score: 45 }).label).toBe('Hard');
     expect(difficultyFor({ score: 60 }).label).toBe('Fiendish');
   });
 });

@@ -71,14 +71,15 @@ export function shareLine(input: ShareInput): string {
 // ---------------------------------------------------------------------------
 // Difficulty labels
 
-export type DifficultyLevel = 1 | 2 | 3 | 4 | 5;
+export type DifficultyLevel = 1 | 2 | 3 | 4 | 5 | 6;
 export type Difficulty = { level: DifficultyLevel; label: string };
 
-const LABELS = ['Gentle', 'Easy', 'Medium', 'Tricky', 'Fiendish'];
+/** One label per weekday plan, Monday to Saturday; the thresholds match the generator's bands. */
+const LABELS = ['Gentle', 'Easy', 'Medium', 'Tricky', 'Hard', 'Fiendish'];
 
 export function difficultyFor(rating: Pick<Rating, 'score'>): Difficulty {
   const s = rating.score;
-  const level: DifficultyLevel = s < 12 ? 1 : s < 22 ? 2 : s < 34 ? 3 : s < 52 ? 4 : 5;
+  const level: DifficultyLevel = s < 12 ? 1 : s < 18 ? 2 : s < 24 ? 3 : s < 36 ? 4 : s < 56 ? 5 : 6;
   return { level, label: LABELS[level - 1] ?? 'Medium' };
 }
 

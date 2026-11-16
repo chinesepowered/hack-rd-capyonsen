@@ -14,8 +14,8 @@ Developer Platform (Devvit Web).
 - **Who it is for:** anyone who likes a calm, clever puzzle with their morning coffee, and the
   community around a subreddit that wants a daily ritual to talk about.
 - **The daily spring:** at 00:00 UTC the app posts "Capybara Onsen #12: Tuesday". Every player
-  gets the same spring. Monday is gentle and the week climbs to Saturday; Sunday is a spring
-  built by a player.
+  gets the same spring. Monday is Gentle and each day climbs a step (Easy, Medium, Tricky, Hard)
+  to a Fiendish Saturday; Sunday is a spring built by a player.
 - **Fair by design:** every daily spring has exactly one solution and can be solved by
   reasoning alone, with no guessing. A built-in solver checks this before a spring is posted.
 - **Community springs:** players build their own springs from the same pools, guests and
@@ -52,7 +52,7 @@ percentile) and your streak. From there you can:
 
 - **Comment my result**: posts a one-line result such as
   `♨️ Capybara Onsen #12 · 1:42 · no hints · 🔥 5` as a reply under the pinned results comment,
-  from your account, only when you press the button.
+  from your account, only when you press the button. A **See your comment** link then opens it.
 - **Subscribe** to the subreddit, as its own separate button.
 - See the countdown to tomorrow's spring, play community springs, or build one.
 
@@ -65,7 +65,7 @@ streak ends.
 
 Open **Community springs** from the top bar. Pick **Build a spring**:
 
-1. **Pools:** choose one of nineteen pool layouts.
+1. **Pools:** choose one of fifteen pool layouts (five to nine seats).
 2. **Guests:** invite five to nine capybaras.
 3. **Wishes:** compose wishes from the same lists the daily spring uses, or tap
    **Suggest a wish**. The solver says live whether the spring has no solution, several, or
@@ -147,7 +147,8 @@ starts the harness on port 7475 and runs the Playwright suite at 390x844 and 128
 - **End-to-end tests** (`tests/e2e`, Playwright): the first-visit tutorial, a full daily solve,
   hints, undo and clear, the result card (comment and subscribe), a second visit the next day
   (streak and flair), building, sharing, solving and puffing a community spring, the Sunday
-  feature, the inline view, logged-out play and login, fitting the viewport with 44 px targets,
+  feature, the inline view, logged-out play and login, fitting the viewport with 44 px targets
+  (also on the busiest Saturday and on a shorter phone, where only the wish list may scroll),
   keyboard play and reduced motion.
 
 ### Architecture
@@ -204,7 +205,7 @@ toward the streak if the post is that day's own daily post.
 
 ### Demo video and stills
 
-`demo/video.mp4` (1:30) and `docs/screenshots/` are recorded from the harness. With the
+`demo/video.mp4` (1:24) and `docs/screenshots/` are recorded from the harness. With the
 harness running on port 7474:
 
 ```bash

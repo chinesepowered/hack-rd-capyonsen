@@ -355,11 +355,11 @@ export const HelpIcon = (props: IconProps) => (
   </Icon>
 );
 
-/** Steam clouds for difficulty (1 to 5). */
+/** Steam wisps for difficulty (1 to 6, Gentle to Fiendish). */
 export function SteamLevel({ level, size = 14 }: { level: number; size?: number }) {
   return (
-    <span className="steam-level" aria-label={`Difficulty ${level} of 5`} role="img">
-      {[1, 2, 3, 4, 5].map((i) => (
+    <span className="steam-level" aria-label={`Difficulty ${level} of 6`} role="img">
+      {[1, 2, 3, 4, 5, 6].map((i) => (
         <svg key={i} viewBox="0 0 12 16" width={size * 0.75} height={size} aria-hidden="true">
           <path
             d="M6 15 q-4 -3 0 -7 q4 -4 0 -7"

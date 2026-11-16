@@ -12,7 +12,8 @@ type Props = {
   active: number | null;
   flagged: number | null;
   onToggle: (index: number) => void;
-  compact?: boolean;
+  /** Two columns when one column of 44 px rows would not fit under the board. */
+  columns?: 1 | 2;
 };
 
 function WishSentence({ wish }: { wish: Wish }) {
@@ -46,10 +47,10 @@ function WishSentence({ wish }: { wish: Wish }) {
   );
 }
 
-export function WishList({ wishes, statuses, active, flagged, onToggle, compact = false }: Props) {
+export function WishList({ wishes, statuses, active, flagged, onToggle, columns = 1 }: Props) {
   const done = statuses.filter((s) => s === 'ok').length;
   return (
-    <section className={`wishes${compact ? ' is-compact' : ''}`} aria-label="Wishes">
+    <section className={`wishes${columns === 2 ? ' is-two-col' : ''}`} aria-label="Wishes">
       <header className="wishes-head">
         <h2>Wishes</h2>
         <span className="wishes-count" aria-live="polite">

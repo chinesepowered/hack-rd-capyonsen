@@ -14,6 +14,7 @@ import { useElementSize, useReducedMotion } from '../lib/hooks';
 import { journey } from '../lib/journey';
 import { chime } from '../lib/sound';
 import { Board } from './Board';
+import { measure } from './geometry';
 import { useBoard } from './useBoard';
 import { WishList } from './WishList';
 
@@ -34,6 +35,11 @@ type Props = {
   wide: boolean;
 };
 
+/** Vertical space in the narrow layout besides the board and the wish rows: padding, gaps, the wish panel's head and the controls. */
+const SIDE_CHROME = 18 + 8 + 41 + 8 + 50;
+/** One 44 px wish row with its gap, plus a little for wishes that wrap to two lines. */
+const WISH_ROW = 48;
+
 const HINT_LABELS: Record<HintKind, { title: string; detail: string }> = {
   wish: { title: 'Spot a problem', detail: 'Shows one wish that cannot come true' },
   pool: { title: 'Which pool?', detail: 'Names the pool for one guest' },
@@ -44,6 +50,7 @@ export function PlayView(props: Props) {
   const { puzzle, initial, locked = false, hints, onChange, onSolved, coach, focusGuests, focusPools, wide } = props;
   const api = useBoard(puzzle, initial);
   const [boxRef, box] = useElementSize<HTMLDivElement>();
+  const [playRef, play] = useElementSize<HTMLDivElement>();
   const [activeWish, setActiveWish] = useState<number | null>(null);
   const [flaggedWish, setFlaggedWish] = useState<number | null>(null);
   const [hintGlow, setHintGlow] = useState<{ guests: GuestId[]; pools: PoolId[]; seat: number | null } | null>(null);
@@ -53,6 +60,14 @@ export function PlayView(props: Props) {
   const reported = useRef(false);
   const reducedMotion = useReducedMotion();
   const [celebrate, setCelebrate] = useState(false);
+
+  // The board never gets less height than it needs with 44 px seats, so on a short screen the
+  // wish list scrolls inside its panel instead of the board running into it.
+  const minBoard = useMemo(
+    () => (wide || box.width <= 0 ? 0 : Math.ceil(measure(puzzle.layout, puzzle.guests.length, box.width, 0).total)),
+    [wide, box.width, puzzle.layout, puzzle.guests.length]
+  );
+  const twoColumns = !wide && minBoard > 0 && minBoard + SIDE_CHROME + puzzle.wishes.length * WISH_ROW > play.height;
 
   useEffect(() => {
     if (!locked) onChange?.(api.placement, api.moves);
@@ -196,8 +211,8 @@ export function PlayView(props: Props) {
   );
 
   return (
-    <div className={`play${wide ? ' is-wide' : ''}${celebrate ? ' is-celebrating' : ''}`}>
-      <div className="board-area" ref={boxRef}>
+    <div className={`play${wide ? ' is-wide' : ''}${celebrate ? ' is-celebrating' : ''}`} ref={playRef}>
+      <div className="board-area" ref={boxRef} style={minBoard ? { minHeight: minBoard } : undefined}>
         {box.width > 0 && (
           <Board
             puzzle={puzzle}
@@ -228,7 +243,7 @@ export function PlayView(props: Props) {
           statuses={api.statuses}
           active={activeWish}
           flagged={flaggedWish}
-          compact={puzzle.wishes.length > 7}
+          columns={twoColumns ? 2 : 1}
           onToggle={(i) => {
             setActiveWish((cur) => (cur === i ? null : i));
             setHintGlow(null);

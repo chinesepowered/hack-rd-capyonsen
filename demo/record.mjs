@@ -274,7 +274,7 @@ await scene('08-close', async () => {
   await wait(380);
   await page.evaluate(([id, title]) => window.stage.setPost(id, title, 'alice'), [tuesday.id, tuesday.title]);
   await page.evaluate(() => window.stage.feed());
-  await inline.getByRole('button', { name: 'See your soak' }).waitFor();
+  await inline.getByRole('button', { name: 'Open the onsen' }).waitFor();
   await wait(400);
   await page.evaluate(() => window.stage.cover(false));
   await wait(2600);

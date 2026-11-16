@@ -89,7 +89,7 @@ export type SolveRequest = {
 };
 export type SolveResponse = { result: ResultInfo };
 
-export type CommentResponse = { ok: true; commentId: string };
+export type CommentResponse = { ok: true; commentId: string; url: string | null };
 export type SubscribeResponse = { ok: true };
 export type OkResponse = { ok: true };
 export type ErrorResponse = { error: string };

@@ -60,6 +60,11 @@ test('a full daily solve ends on one result card', async ({ page, request }) => 
   expect(mine?.parentId).toBe(sticky?.id);
   expect(mine?.text).toContain('Capybara Onsen #1');
 
+  // The posted comment is one tap away, through navigateTo.
+  await card.getByRole('button', { name: 'See your comment' }).click();
+  const link = `https://www.reddit.com/r/CapybaraOnsen/comments/${post.replace(/^t3_/, '')}/comment/${(mine?.id ?? '').replace(/^t1_/, '')}/`;
+  await expect.poll(async () => (await page.locator('html').getAttribute('data-harness-log')) ?? '').toContain(`navigateTo:${JSON.stringify(link)}`);
+
   // Subscribing is its own button too.
   await card.getByRole('button', { name: /Subscribe to r\/CapybaraOnsen/ }).click();
   await expect(card.getByRole('button', { name: /Subscribe/ })).toHaveCount(0);

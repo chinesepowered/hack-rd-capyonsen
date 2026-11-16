@@ -2,6 +2,42 @@
 
 Decisions and problems, newest first.
 
+## 2026-11-16 (polish against the brief)
+
+- **Five to nine seats.** Four pool layouts had 10 or 11 seats, more than the brief allows. They
+  are gone (fifteen layouts remain, five to nine seats), and Saturday now uses at most one empty
+  seat. A unit test checks every layout.
+- **A clearer weekly climb.** Twelve weeks of generated springs showed Thursday barely harder
+  than Wednesday, and the difficulty label only matched the day's plan for 129 of 312 weekday
+  springs (no Thursday ever read "Tricky"). Thursday now seats seven or eight guests with one
+  empty seat, the generator's score bands no longer overlap, and a sixth label ("Hard", for
+  Friday) joins the steam scale. Over a year: averages climb Mon 7.6, Tue 14.0, Wed 19.3,
+  Thu 25.4, Fri 43.6, Sat 70.4; 302 of 312 weekday springs carry their day's label; every day
+  has exactly one solution; the slowest day takes 0.2 s to generate. A unit test checks the
+  day-by-day climb and the label match.
+- **Inline button.** The feed post always says "Open the onsen", as the brief asks, also after
+  you solve (the line under it shows your time and rank).
+- **44 px everywhere.** A measuring pass over every screen (inline post, tutorial, board, hint
+  menu, result card, community springs, a community spring, each builder step; phone and
+  desktop) found three kinds of small targets: the "Back to the deck" chip (28 px), the wish rows
+  (36 px, 32 px when there were many) and the springs sort toggle (40 px). All are 44 px now. The
+  chip floats on the deck's top edge; a check found no seat or guest under it.
+- **Short screens no longer overlap.** The same pass showed that on a 390x700 screen (about what
+  the Reddit app leaves on a 390x844 phone) the busiest Saturday pushed the deck over the wishes
+  and cut off the top pool. The board area now has a minimum height (what the board needs with
+  44 px seats), and only the wish list gives way, scrolling inside its panel. When one column of
+  44 px wishes would not fit under the board, the wishes flow into two columns, with the check
+  mark kept in each corner so state is never shown by color alone. At 390x844 nothing scrolls,
+  even with nine guests and nine wishes. New e2e tests cover the busiest Saturday and a 390x700
+  phone, and every wish row now counts in the 44 px check.
+- **Contrast.** In the tutorial, guests outside the current step were dimmed as a whole, which
+  also faded their name labels below AA. Only the picture dims now.
+- **A real next step after commenting.** The comment response carries the comment's URL, and the
+  result card shows "See your comment", which opens it with `navigateTo`. The harness's fake
+  comments have permalinks, and the daily e2e test follows the link.
+- **Video and stills** re-recorded with these changes (1:24 now). No new narration was rendered:
+  the clips are cached, so ElevenLabs use stays at 1,144 characters.
+
 ## 2026-11-16 (video and stills)
 
 - **Narration.** `demo/narration.json` holds eight short scenes (1,144 characters). `demo/tts.mjs`
