@@ -28,6 +28,7 @@ function MiniBoard({ data }: { data: InitResponse }) {
           interactive={false}
           minSeat={24}
           maxSeat={50}
+          labels={false}
         />
       )}
     </div>

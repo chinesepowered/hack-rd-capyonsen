@@ -3,15 +3,30 @@
   "compilerOptions": {
     "outDir": "../dist/types/harness",
     "tsBuildInfoFile": "../dist/types/harness/tsconfig.tsbuildinfo",
-    "types": ["node"],
-    "lib": ["DOM", "ES2023", "esnext.disposable"],
+    "types": [
+      "node"
+    ],
+    "lib": [
+      "DOM",
+      "ES2023",
+      "esnext.disposable"
+    ],
     "exactOptionalPropertyTypes": false,
     "rootDir": ".."
   },
-  "include": ["../harness/**/*"],
+  "include": [
+    "../harness/**/*"
+  ],
   "exclude": [],
   "references": [
-    { "path": "./tsconfig.shared.json" },
-    { "path": "./tsconfig.server.json" }
+    {
+      "path": "./tsconfig.shared.json"
+    },
+    {
+      "path": "./tsconfig.server.json"
+    },
+    {
+      "path": "./tsconfig.client.json"
+    }
   ]
 }

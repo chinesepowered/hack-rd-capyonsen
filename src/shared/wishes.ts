@@ -141,8 +141,9 @@ const ACC_EVERYONE: Record<WornAccessory, string> = {
   shades: 'Everyone in sunglasses',
   flower: 'Everyone with a flower',
 };
+// "Guest with a yuzu", not "yuzu": the yuzu pool has floating yuzu fruit too.
 const ACC_THING: Record<WornAccessory, [string, string]> = {
-  yuzu: ['yuzu', 'yuzus'],
+  yuzu: ['guest with a yuzu', 'guests with a yuzu'],
   duck: ['rubber duck', 'rubber ducks'],
   shades: ['pair of sunglasses', 'pairs of sunglasses'],
   flower: ['flower', 'flowers'],

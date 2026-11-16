@@ -18,6 +18,8 @@ describe('wish sentences', () => {
     [{ t: 'groupNotInPool', g: { kind: 'acc', value: 'shades' }, pool: 'little' }, 'No sunglasses in the little pool.'],
     [{ t: 'groupNotNext', g: { kind: 'mood', value: 'splashy' }, h: { kind: 'mood', value: 'splashy' } }, "Splashers won't sit next to each other."],
     [{ t: 'alone', a: 'pebble' }, 'No one shares a pool with Pebble.'],
+    [{ t: 'groupNotInPool', g: { kind: 'acc', value: 'yuzu' }, pool: 'hot' }, 'No guests with a yuzu in the hot pool.'],
+    [{ t: 'count', g: { kind: 'acc', value: 'yuzu' }, pool: 'yuzu', n: 1 }, 'The yuzu pool has exactly one guest with a yuzu.'],
     [{ t: 'neighbor', a: 'momo' }, 'Someone sits right next to Momo.'],
   ];
   it.each(cases)('%o reads "%s"', (wish, text) => {

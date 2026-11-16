@@ -82,14 +82,20 @@ function rowsHeight(rows: readonly PoolBox[][]): number {
   return rows.reduce((sum, row) => sum + LABEL_H + Math.max(...row.map((p) => p.height)), 0) + (rows.length - 1) * ROW_GAP;
 }
 
-function deckFor(guests: number, width: number, s: number, minSeat: number): { size: number; perRow: number; height: number } {
+function deckFor(
+  guests: number,
+  width: number,
+  s: number,
+  minSeat: number,
+  labels: boolean
+): { size: number; perRow: number; height: number } {
   // Deck padding (8px) and border (2px) on both sides, 6px gaps between guests.
   const inner = width - 20;
   const fitOneRow = Math.floor((inner + 6) / Math.max(1, guests)) - 6;
   const size = Math.max(Math.min(minSeat, s), Math.min(s, fitOneRow));
   const perRow = Math.max(1, Math.floor((inner + 6) / (size + 6)));
   const rows = Math.ceil(guests / perRow);
-  return { size, perRow, height: rows * (size + NAME_H + 4) + 26 };
+  return { size, perRow, height: rows * (size + (labels ? NAME_H + 4 : 4)) + (labels ? 26 : 10) };
 }
 
 export function measure(
@@ -97,11 +103,12 @@ export function measure(
   guests: number,
   width: number,
   height: number,
-  options: { minSeat?: number; maxSeat?: number; deck?: boolean } = {}
+  options: { minSeat?: number; maxSeat?: number; deck?: boolean; labels?: boolean } = {}
 ): BoardGeometry {
   const minSeat = options.minSeat ?? 44;
   const maxSeat = options.maxSeat ?? 110;
   const withDeck = options.deck ?? true;
+  const labels = options.labels ?? true;
   let fallback: BoardGeometry | undefined;
   for (let s = maxSeat; s >= minSeat; s -= 2) {
     let start = 0;
@@ -110,7 +117,7 @@ export function measure(
       start += spec.size;
       return box;
     });
-    const deck = deckFor(guests, width, s, minSeat);
+    const deck = deckFor(guests, width, s, minSeat, labels);
     const deckHeight = withDeck ? deck.height : 0;
     let best: { rows: PoolBox[][]; poolsHeight: number } | undefined;
     for (const rows of arrangements(pools)) {
@@ -142,7 +149,7 @@ export function measure(
   });
   const rows = pools.map((p) => [p]);
   const poolsHeight = rowsHeight(rows);
-  const deck = deckFor(guests, width, minSeat, minSeat);
+  const deck = deckFor(guests, width, minSeat, minSeat, labels);
   const deckHeight = withDeck ? deck.height : 0;
   return {
     seat: minSeat,

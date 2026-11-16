@@ -189,3 +189,5 @@ window.addEventListener('message', (event: MessageEvent<unknown>) => {
 loadInline();
 void refresh();
 window.setInterval(() => void refresh(), 4000);
+
+export {};

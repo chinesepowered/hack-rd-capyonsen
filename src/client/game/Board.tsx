@@ -39,6 +39,8 @@ export type BoardProps = {
   minSeat?: number | undefined;
   maxSeat?: number | undefined;
   showDeck?: boolean | undefined;
+  /** Name labels and the deck heading (hidden in the inline view). */
+  labels?: boolean | undefined;
   onMove?: ((guest: GuestId) => void) | undefined;
 };
 
@@ -78,12 +80,14 @@ export function Board(props: BoardProps) {
     minSeat,
     maxSeat,
     showDeck = true,
+    labels = true,
     onMove,
   } = props;
   const geometry = measure(puzzle.layout, puzzle.guests.length, width, height, {
     ...(minSeat !== undefined ? { minSeat } : {}),
     ...(maxSeat !== undefined ? { maxSeat } : {}),
     deck: showDeck,
+    labels,
   });
   const s = geometry.seat;
   const [drag, setDrag] = useState<DragState | null>(null);
