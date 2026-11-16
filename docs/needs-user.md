@@ -10,6 +10,10 @@ tested in the local harness.
 - [ ] **Log in and upload.** On your machine: `pnpm install`, `pnpm devvit:login`, then
   `pnpm devvit:upload`. If the app name `capybara-onsen` is taken, change `name` in
   `devvit.json` (3 to 20 characters: lowercase letters, digits, hyphens) and upload again.
+- [ ] **Dependabot pull requests.** Ten are open on GitHub (Devvit 0.15.3 to 0.15.4, Vite, Hono,
+  Playwright, ESLint, tsx, Prettier and two GitHub Actions). The app was built and tested on the
+  pinned versions, so none is needed for the hackathon. If you take the Devvit one, merge it
+  before uploading, then run `pnpm install`, `pnpm check` and `pnpm test:e2e`.
 - [ ] **Make a home subreddit** for the game (for example r/CapybaraOnsen) and install the app
   there. Installing posts today's spring right away (the `onAppInstall` trigger). The judges'
   example post should be one of these daily posts.
