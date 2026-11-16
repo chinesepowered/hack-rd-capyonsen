@@ -42,7 +42,7 @@ tested in the local harness.
   Discord.
 - [ ] **Publish for review** with `pnpm devvit:publish` once playtesting looks right. User
   actions (comment and subscribe as the player) only work for everyone after approval.
-- [ ] **Video.** Upload `demo/video.mp4` (1:42, 1920x1080) to YouTube or Vimeo and paste the
+- [ ] **Video.** Upload `demo/video.mp4` (1:30, 1920x1080, H.264) to YouTube or Vimeo and paste the
   link into Devpost.
 - [ ] **Devpost.** Paste the name, tagline, description and "built with" list from
   `docs/devpost.md`, add the six images from `docs/screenshots/`, link the repository and the

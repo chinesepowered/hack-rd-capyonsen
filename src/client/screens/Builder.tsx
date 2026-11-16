@@ -173,7 +173,7 @@ function Preview({ puzzle, seats }: { puzzle: Puzzle; seats: number[] | undefine
           puzzle={puzzle}
           api={board}
           width={size.width}
-          height={220}
+          height={160}
           interactive={false}
           minSeat={30}
           maxSeat={46}

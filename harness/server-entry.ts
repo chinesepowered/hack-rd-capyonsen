@@ -7,7 +7,8 @@ import { generateWithPlan, DAY_PLANS } from '../src/shared/generator';
 import { createRng } from '../src/shared/rng';
 import { seatsToPlacement } from '../src/shared/solver';
 import { TITLE_ADJECTIVES, TITLE_NOUNS } from '../src/shared/titles';
-import { dateKeyFromMs } from '../src/shared/dates';
+import { dateKeyFromMs, dayIndexFromKey } from '../src/shared/dates';
+import { rankKey } from '../src/shared/scoring';
 import { runWithContext } from './shims/devvit-server';
 import {
   contextFor,
@@ -146,6 +147,39 @@ async function control(url: URL, request: Request): Promise<Response> {
     const n = field('count');
     const made = await seedSprings(typeof n === 'number' ? Math.min(8, Math.max(1, n)) : 4);
     return json({ made });
+  }
+  // Demo seeding: give the day a history, other solvers and an existing streak.
+  if (path === '/set-day-counter') {
+    const value = field('value');
+    await world().redis.set('co:counter:day', String(typeof value === 'number' ? value : 0));
+    return json({ ok: true });
+  }
+  if (path === '/seed-solvers') {
+    const postId = field('postId');
+    const count = field('count');
+    if (typeof postId !== 'string' || typeof count !== 'number') return json({ error: 'postId and count' }, 400);
+    const rng = createRng(`solvers:${postId}`);
+    for (let i = 0; i < count; i++) {
+      const hints = rng.next() < 0.7 ? 0 : rng.int(3) + 1;
+      const ms = 24_000 + Math.floor(rng.next() * rng.next() * 420_000);
+      await world().redis.zAdd(`co:lb:${postId}`, { member: `t2_sample${i}`, score: rankKey(ms, hints) });
+    }
+    return json({ ok: true });
+  }
+  if (path === '/seed-streak') {
+    const user = userByKey(typeof field('user') === 'string' ? String(field('user')) : 'alice');
+    const streak = field('streak');
+    if (!user || typeof streak !== 'number') return json({ error: 'user and streak' }, 400);
+    const yesterday = dayIndexFromKey(dateKeyFromMs(Date.now())) - 1;
+    await world().redis.hSet(`co:user:${user.id}`, {
+      streak: String(streak),
+      best: String(streak),
+      lastDay: String(yesterday),
+      total: String(streak + 3),
+      username: user.username,
+      tutorialDone: '1',
+    });
+    return json({ ok: true });
   }
   if (path === '/delete-post') {
     const postId = field('postId');

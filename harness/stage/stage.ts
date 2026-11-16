@@ -15,6 +15,7 @@ const expanded = el('expanded', HTMLDivElement);
 const caption = el('caption', HTMLParagraphElement);
 const kicker = el('kicker', HTMLParagraphElement);
 const finger = el('finger', HTMLDivElement);
+const cover = el('cover', HTMLDivElement);
 
 let post = '';
 let user = 'alice';
@@ -56,6 +57,9 @@ const stage = {
   },
   hideFinger(): void {
     finger.hidden = true;
+  },
+  cover(on: boolean): void {
+    cover.classList.toggle('on', on);
   },
 };
 

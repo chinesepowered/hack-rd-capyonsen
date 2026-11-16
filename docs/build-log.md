@@ -2,6 +2,31 @@
 
 Decisions and problems, newest first.
 
+## 2026-11-16 (video and stills)
+
+- **Narration.** `demo/narration.json` holds eight short scenes (1,144 characters). `demo/tts.mjs`
+  checks the voice first (`GET /v1/voices/cgSgspJ2msm6clMCkdW9`: "Jessica - Playful, Bright,
+  Warm", labels young, female, American) and renders each scene with `eleven_multilingual_v2`.
+  Clips are cached by text hash and a ledger in `demo/work` refuses to pass 6,000 characters.
+  Total ElevenLabs use for the project: 1,144 characters, one render per scene, no retries.
+- **Recording.** `demo/record.mjs` seeds the harness (a day counter so the post is #12, sample
+  solvers on the leaderboard, a four-day streak for the demo player, community springs and a
+  Sunday post), opens a 1920x1080 stage page with a phone frame that shows the post in a feed
+  and the expanded view, and drives it with Playwright while a touch indicator shows every tap
+  and drag. Frames come from the Chrome DevTools screencast with timestamps, so the video keeps
+  real timing. Each scene lasts at least as long as its narration.
+- **Assembly.** `demo/assemble.mjs` turns the frames into 30 fps H.264 (CRF 18), places each
+  narration clip at its scene start, mixes in the game's own plop, chime and puff sounds (rendered
+  offline by `demo/sfx.mjs` with the same parameters as the Web Audio code) and normalizes to
+  -16 LUFS. Result: 1:30, 1920x1080, 7.6 MB. No music.
+- **Problems met.** The first stage load triggered a Vite dependency reload that wiped the
+  stage, so the recorder retries until the post is visible. The builder's new sticky Back and
+  Next bar covered buttons after a plain scroll-into-view, so the recorder centers each target
+  before tapping. Playwright's `name` matching is a substring match, so layout cards need
+  `exact: true`.
+- **Stills.** `demo/stills.mjs` takes the six Devpost images from the same stage: feed,
+  tutorial, puzzle in progress, solved, result card and builder.
+
 ## 2026-11-16 (later)
 
 - **Drag then tap bug.** After a drag, the dragged token re-mounts in its new seat, so the browser

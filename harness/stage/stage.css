@@ -20,7 +20,7 @@ body {
   width: 1920px;
   height: 1080px;
   display: grid;
-  grid-template-columns: 1fr 640px;
+  grid-template-columns: 1fr 800px;
   background:
     repeating-linear-gradient(180deg, transparent 0 58px, rgba(184, 140, 92, 0.32) 58px 61px),
     linear-gradient(120deg, #f5e6cb, #ecd3a8 55%, #e3c08e);
@@ -177,6 +177,18 @@ body {
   width: 390px;
   border: 0;
   display: block;
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #e9d0a7;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.cover.on {
+  opacity: 1;
 }
 .finger {
   position: absolute;

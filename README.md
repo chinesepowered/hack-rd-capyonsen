@@ -202,6 +202,36 @@ toward the streak if the post is that day's own daily post.
 `Journey.Progress` as guests are seated, `Journey.Interaction` for hints, undo and clear, and
 `Journey.End` with `complete` and `game { win, score }`.
 
+### Demo video and stills
+
+`demo/video.mp4` (1:30) and `docs/screenshots/` are recorded from the harness. With the
+harness running on port 7474:
+
+```bash
+pnpm demo:tts
+```
+
+```bash
+pnpm demo:sfx
+```
+
+```bash
+pnpm demo:record
+```
+
+```bash
+pnpm demo:assemble
+```
+
+```bash
+pnpm demo:stills
+```
+
+`demo:tts` renders the narration in `demo/narration.json` with ElevenLabs voice Jessica
+(`ELEVENLABS_API_KEY` in a git-ignored `.env`), caches clips and refuses to pass 6,000
+characters. `demo:record` drives a 1920x1080 stage page with a phone frame through the whole
+game; `demo:assemble` encodes 30 fps H.264 and mixes the narration with the game's own sounds.
+
 ### Deploying (project owner)
 
 These need a Reddit login and are never run by automation:

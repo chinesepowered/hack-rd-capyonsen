@@ -1,0 +1,54 @@
+{
+  "voiceId": "cgSgspJ2msm6clMCkdW9",
+  "model": "eleven_multilingual_v2",
+  "scenes": [
+    {
+      "id": "01-feed",
+      "kicker": "One spring a day",
+      "caption": "A new group of capybara guests arrives at the hot spring every day.",
+      "text": "Every day, the hot spring opens with a new group of capybara guests. Each one has a fussy wish, and your job is to make them all happy."
+    },
+    {
+      "id": "02-tutorial",
+      "kicker": "First visit",
+      "caption": "A thirty-second spring teaches the game, one hint at a time.",
+      "text": "First time here? A tiny three-guest spring teaches the whole game in under thirty seconds, one hint at a time."
+    },
+    {
+      "id": "03-play",
+      "kicker": "Seat the guests",
+      "caption": "Drag or tap to seat each capybara. Wishes light up as they come true.",
+      "text": "Today there are six guests. Drag a capybara into a seat, or tap it and then tap a seat. Each wish lights up the moment it comes true, and tapping a wish shows who it's about."
+    },
+    {
+      "id": "04-hint",
+      "kicker": "Hints",
+      "caption": "Stuck? Three hints, each with a small cost.",
+      "text": "Stuck? You get three hints, each with a small cost: spot a problem, which pool, or seat a guest."
+    },
+    {
+      "id": "05-result",
+      "kicker": "Everyone is happy",
+      "caption": "One result card: time, rank among today's solvers, streak, and a comment button.",
+      "text": "When every wish holds, the capybaras close their eyes and soak. One result card shows your time, your rank among today's solvers, and your streak, with a button to share your result in the comments."
+    },
+    {
+      "id": "06-build",
+      "kicker": "Community springs",
+      "caption": "Build a spring from the same lists. The solver checks it has exactly one answer.",
+      "text": "The heart of the onsen is the community. Anyone can build a spring from the same pools, guests and wishes, and the solver checks, live, that there's exactly one answer."
+    },
+    {
+      "id": "07-springs",
+      "kicker": "Sunday springs",
+      "caption": "Players puff their favorites. Every Sunday the most-puffed spring is the daily puzzle.",
+      "text": "Players solve each other's springs and give them steam puffs. Every Sunday, the most loved spring becomes the daily puzzle, credited to its builder."
+    },
+    {
+      "id": "08-close",
+      "kicker": "Capybara Onsen",
+      "caption": "One calm, clever spring a day, for everyone on Reddit.",
+      "text": "Keep your streak going to earn a soak flair. Capybara Onsen: one calm, clever spring a day, for everyone on Reddit."
+    }
+  ]
+}

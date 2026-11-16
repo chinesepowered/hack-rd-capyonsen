@@ -1199,10 +1199,15 @@ button:disabled {
   color: #fff;
 }
 .builder-nav {
+  position: sticky;
+  bottom: -24px;
+  z-index: 4;
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  margin-top: 14px;
+  margin: 14px -14px -24px;
+  padding: 12px 14px 16px;
+  background: linear-gradient(180deg, rgba(233, 208, 167, 0), var(--wood) 35%);
 }
 .builder-nav .btn-primary:only-child {
   margin-left: auto;
@@ -1237,8 +1242,11 @@ button:disabled {
   color: var(--broken);
 }
 .builder-preview {
-  height: 220px;
+  height: 160px;
   position: relative;
+}
+.builder.screen-scroll {
+  scroll-padding-bottom: 96px;
 }
 .draft-wishes {
   list-style: none;
