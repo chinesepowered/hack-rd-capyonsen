@@ -2,6 +2,23 @@
 
 Decisions and problems, newest first.
 
+## 2026-11-16 (later)
+
+- **Drag then tap bug.** After a drag, the dragged token re-mounts in its new seat, so the browser
+  never sends the trailing click. The "ignore the click after a drag" guard stayed set and ate the
+  next tap. The guard now resets on every pointer-down and right after the drop. Found by the
+  Playwright suite, which mixes drags and taps.
+- **Saved boards per player.** The in-progress board is kept in localStorage per post and per
+  player, and a solved (locked) board is never saved. Before this, a second account on the same
+  device could inherit someone else's finished board.
+- **Select labels.** Builder dropdowns wrapped in `<label>` exposed their option text as part of
+  their accessible name; each now has an explicit `aria-label`.
+- **E2E through the harness.** `pnpm test:e2e` starts the harness on port 7475 with a fixed clock
+  and runs 14 scenarios at 390x844 and 1280x800 (tutorial, daily solve, hints, undo and clear,
+  result card with comment and subscribe, next-day streak and flair, community build, puff and
+  Sunday feature, inline view, logged-out play and login, viewport fit and 44 px targets,
+  keyboard play, reduced motion).
+
 ## 2026-11-16
 
 - **Template and versions.** Copied `reddit/devvit-template-react` (commit 97a03bb) and kept its

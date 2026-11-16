@@ -146,6 +146,7 @@ export function Board(props: BoardProps) {
 
   const onPointerDown = (guest: GuestId, e: ReactPointerEvent<HTMLButtonElement>): void => {
     if (!interactive || e.button !== 0) return;
+    suppressClick.current = false;
     e.currentTarget.setPointerCapture(e.pointerId);
     setDrag({ guest, pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, x: e.clientX, y: e.clientY, active: false });
     window.clearTimeout(longPress.current);
@@ -170,8 +171,13 @@ export function Board(props: BoardProps) {
     window.clearTimeout(longPress.current);
     if (!drag || e.pointerId !== drag.pointerId) return;
     if (drag.active) {
-      commitDrop(drag.guest, targetAt(e.clientX, e.clientY));
+      // The dragged token may be re-mounted in its new seat, in which case no
+      // click follows; clear the guard right after this event either way.
       suppressClick.current = true;
+      window.setTimeout(() => {
+        suppressClick.current = false;
+      }, 0);
+      commitDrop(drag.guest, targetAt(e.clientX, e.clientY));
     }
     setDrag(null);
     setHover(null);

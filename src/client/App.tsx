@@ -68,6 +68,8 @@ export function App() {
   const [sound, setSound] = useSound();
   const [springTimer, setSpringTimer] = useState<number | null>(null);
   const [skewMs, setSkewMs] = useState(0);
+  const [springTitle, setSpringTitle] = useState<{ title: string; author: string } | null>(null);
+  const onSpringTitle = useCallback((title: string, author: string) => setSpringTitle({ title, author }), []);
   const wide = useWide();
   const started = useRef(false);
   const hintsUsedRef = useRef<HintKind[]>([]);
@@ -79,7 +81,7 @@ export function App() {
       setSkewMs(data.clock.serverNow - Date.now());
       hintsUsedRef.current = data.progress.hintsUsed.length
         ? data.progress.hintsUsed
-        : (readSaved(storageKeys.board(data.post.postId), data)?.hintsUsed ?? []);
+        : (readSaved(storageKeys.board(data.post.postId, data.me.username), data)?.hintsUsed ?? []);
       journey.ready();
       let solved = data.progress.result;
       const pending = readSaved(storageKeys.pendingResult(data.post.postId), data);
@@ -109,7 +111,7 @@ export function App() {
   }, [load]);
 
   const saved = useMemo(
-    () => (init ? readSaved(storageKeys.board(init.post.postId), init) : undefined),
+    () => (init ? readSaved(storageKeys.board(init.post.postId, init.me.username), init) : undefined),
     [init]
   );
   const solution = useMemo(() => (init && result ? analyze(init.puzzle).example : undefined), [init, result]);
@@ -136,7 +138,7 @@ export function App() {
   const onDailyChange = useCallback(
     (placement: Placement, moves: number) => {
       if (!init) return;
-      writeJson(storageKeys.board(init.post.postId), {
+      writeJson(storageKeys.board(init.post.postId, init.me.username), {
         placement,
         moves,
         activeMs: activeRef.current,
@@ -164,7 +166,7 @@ export function App() {
         .then((res) => {
           setResult(res.result);
           setShowResult(true);
-          removeLocal(storageKeys.board(init.post.postId));
+          removeLocal(storageKeys.board(init.post.postId, init.me.username));
           if (!init.me.loggedIn) {
             writeJson(storageKeys.pendingResult(init.post.postId), {
               placement: info.placement,
@@ -191,7 +193,10 @@ export function App() {
           type="button"
           className="icon-btn on-dark"
           aria-label={screen.name === 'springs' ? "Back to today's spring" : 'Back to community springs'}
-          onClick={() => setScreen(screen.name === 'springs' ? { name: 'daily' } : { name: 'springs' })}
+          onClick={() => {
+            setSpringTitle(null);
+            setScreen(screen.name === 'springs' ? { name: 'daily' } : { name: 'springs' });
+          }}
         >
           <BackIcon />
         </button>
@@ -207,7 +212,7 @@ export function App() {
         : screen.name === 'builder'
           ? 'Build a spring'
           : screen.name === 'spring'
-            ? 'Community spring'
+            ? (springTitle?.title ?? 'Community spring')
             : screen.name === 'tutorial'
               ? 'Welcome to the onsen'
               : daily
@@ -221,6 +226,8 @@ export function App() {
         </span>
       ) : screen.name === 'tutorial' ? (
         <span className="bar-sub">Capybara Onsen · quick start</span>
+      ) : screen.name === 'spring' && springTitle ? (
+        <span className="bar-sub">Community spring by u/{springTitle.author}</span>
       ) : (
         <span className="bar-sub">Capybara Onsen</span>
       );
@@ -354,6 +361,7 @@ export function App() {
         me={init.me}
         wide={wide}
         onTimer={setSpringTimer}
+        onTitle={onSpringTitle}
         onBack={() => setScreen({ name: 'springs' })}
       />
     );

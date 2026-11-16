@@ -84,7 +84,7 @@ function rowsHeight(rows: readonly PoolBox[][]): number {
 
 function deckFor(guests: number, width: number, s: number, minSeat: number): { size: number; perRow: number; height: number } {
   // Deck padding (8px) and border (2px) on both sides, 6px gaps between guests.
-  const inner = width - 24;
+  const inner = width - 20;
   const fitOneRow = Math.floor((inner + 6) / Math.max(1, guests)) - 6;
   const size = Math.max(Math.min(minSeat, s), Math.min(s, fitOneRow));
   const perRow = Math.max(1, Math.floor((inner + 6) / (size + 6)));

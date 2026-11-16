@@ -55,8 +55,8 @@ export function PlayView(props: Props) {
   const [celebrate, setCelebrate] = useState(false);
 
   useEffect(() => {
-    onChange?.(api.placement, api.moves);
-  }, [api.placement, api.moves, onChange]);
+    if (!locked) onChange?.(api.placement, api.moves);
+  }, [api.placement, api.moves, onChange, locked]);
 
   useEffect(() => {
     if (locked || !api.solved || reported.current) return;

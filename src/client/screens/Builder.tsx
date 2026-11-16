@@ -148,7 +148,7 @@ function LayoutPicture({ layout }: { layout: PoolSpec[] }) {
       {layout.map((spec, i) => {
         const box = poolBox(spec, i, starts[i] ?? 0, s);
         return (
-          <span key={spec.id} className="layout-pool">
+          <span key={spec.id} className="layout-pool" style={{ width: box.width, height: box.height }}>
             <PoolTub id={spec.id} width={box.width} height={box.height} rim={box.rim} steam={false} />
           </span>
         );
@@ -329,6 +329,7 @@ export function Builder({ loggedIn, onShared }: Props) {
               >
                 <LayoutPicture layout={l} />
                 <span>{seatCount(l)} seats</span>
+                <span className="layout-detail">{l.map((p) => `${p.id} ${p.size}`).join(' · ')}</span>
               </button>
             ))}
           </div>
@@ -407,7 +408,7 @@ export function Builder({ loggedIn, onShared }: Props) {
           <div className="composer">
             <label className="field">
               <span>Wish</span>
-              <select
+              <select aria-label="Wish"
                 value={composer.type}
                 onChange={(e) => {
                   const t = TYPE_ORDER.find((x) => x === e.target.value);
@@ -424,7 +425,7 @@ export function Builder({ loggedIn, onShared }: Props) {
             {['next', 'notNext', 'across', 'samePool', 'diffPool', 'inPool', 'notInPool', 'seat', 'alone', 'neighbor'].includes(composer.type) && (
               <label className="field">
                 <span>Guest</span>
-                <select value={composer.a} onChange={(e) => setComposer((c) => ({ ...c, a: draft.guests.find((g) => g === e.target.value) ?? '' }))}>
+                <select aria-label="Guest" value={composer.a} onChange={(e) => setComposer((c) => ({ ...c, a: draft.guests.find((g) => g === e.target.value) ?? '' }))}>
                   <option value="">Choose</option>
                   {draft.guests.map((g) => (
                     <option key={g} value={g}>
@@ -437,7 +438,7 @@ export function Builder({ loggedIn, onShared }: Props) {
             {['next', 'notNext', 'across', 'samePool', 'diffPool'].includes(composer.type) && (
               <label className="field">
                 <span>Other guest</span>
-                <select value={composer.b} onChange={(e) => setComposer((c) => ({ ...c, b: draft.guests.find((g) => g === e.target.value) ?? '' }))}>
+                <select aria-label="Other guest" value={composer.b} onChange={(e) => setComposer((c) => ({ ...c, b: draft.guests.find((g) => g === e.target.value) ?? '' }))}>
                   <option value="">Choose</option>
                   {draft.guests
                     .filter((g) => g !== composer.a)
@@ -452,7 +453,7 @@ export function Builder({ loggedIn, onShared }: Props) {
             {composer.type === 'seat' && (
               <label className="field">
                 <span>Seat</span>
-                <select
+                <select aria-label="Seat"
                   value={composer.kind}
                   onChange={(e) => setComposer((c) => ({ ...c, kind: e.target.value === 'middle' ? 'middle' : 'corner' }))}
                 >
@@ -464,7 +465,7 @@ export function Builder({ loggedIn, onShared }: Props) {
             {['groupNotInPool', 'groupAlone', 'groupShare', 'count', 'groupNotNext'].includes(composer.type) && (
               <label className="field">
                 <span>{composer.type === 'groupNotNext' ? 'Mood' : 'Group'}</span>
-                <select value={composer.g} onChange={(e) => setComposer((c) => ({ ...c, g: e.target.value }))}>
+                <select aria-label={composer.type === 'groupNotNext' ? 'Mood' : 'Group'} value={composer.g} onChange={(e) => setComposer((c) => ({ ...c, g: e.target.value }))}>
                   <option value="">Choose</option>
                   {(composer.type === 'groupNotNext' ? moodGroups : groups).map((g) => (
                     <option key={groupValue(g)} value={groupValue(g)}>
@@ -477,7 +478,7 @@ export function Builder({ loggedIn, onShared }: Props) {
             {composer.type === 'groupNotNext' && (
               <label className="field">
                 <span>Other mood</span>
-                <select value={composer.h} onChange={(e) => setComposer((c) => ({ ...c, h: e.target.value }))}>
+                <select aria-label="Other mood" value={composer.h} onChange={(e) => setComposer((c) => ({ ...c, h: e.target.value }))}>
                   <option value="">Choose</option>
                   {moodGroups.map((g) => (
                     <option key={groupValue(g)} value={groupValue(g)}>
@@ -490,7 +491,7 @@ export function Builder({ loggedIn, onShared }: Props) {
             {['inPool', 'notInPool', 'groupNotInPool', 'count'].includes(composer.type) && (
               <label className="field">
                 <span>Pool</span>
-                <select value={composer.pool} onChange={(e) => setComposer((c) => ({ ...c, pool: layout.find((p) => p.id === e.target.value)?.id ?? '' }))}>
+                <select aria-label="Pool" value={composer.pool} onChange={(e) => setComposer((c) => ({ ...c, pool: layout.find((p) => p.id === e.target.value)?.id ?? '' }))}>
                   <option value="">Choose</option>
                   {layout.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -503,7 +504,7 @@ export function Builder({ loggedIn, onShared }: Props) {
             {composer.type === 'count' && (
               <label className="field">
                 <span>How many</span>
-                <select value={composer.n} onChange={(e) => setComposer((c) => ({ ...c, n: Number(e.target.value) }))}>
+                <select aria-label="How many" value={composer.n} onChange={(e) => setComposer((c) => ({ ...c, n: Number(e.target.value) }))}>
                   {[1, 2, 3].map((n) => (
                     <option key={n} value={n}>
                       exactly {n}
@@ -544,7 +545,7 @@ export function Builder({ loggedIn, onShared }: Props) {
           <div className="title-picker">
             <label className="field">
               <span>First word</span>
-              <select value={draft.adj} onChange={(e) => setDraft((d) => ({ ...d, adj: Number(e.target.value) }))}>
+              <select aria-label="First word" value={draft.adj} onChange={(e) => setDraft((d) => ({ ...d, adj: Number(e.target.value) }))}>
                 {TITLE_ADJECTIVES.map((w, i) => (
                   <option key={w} value={i}>
                     {w}
@@ -554,7 +555,7 @@ export function Builder({ loggedIn, onShared }: Props) {
             </label>
             <label className="field">
               <span>Second word</span>
-              <select value={draft.noun} onChange={(e) => setDraft((d) => ({ ...d, noun: Number(e.target.value) }))}>
+              <select aria-label="Second word" value={draft.noun} onChange={(e) => setDraft((d) => ({ ...d, noun: Number(e.target.value) }))}>
                 {TITLE_NOUNS.map((w, i) => (
                   <option key={w} value={i}>
                     {w}

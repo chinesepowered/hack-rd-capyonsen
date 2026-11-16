@@ -43,7 +43,7 @@ export function writeJson(key: string, value: unknown): void {
 export const storageKeys = {
   sound: 'onsen:sound',
   tutorial: 'onsen:tutorial-done',
-  board: (postId: string) => `onsen:board:${postId}`,
+  board: (postId: string, userId: string | null) => `onsen:board:${postId}:${userId ?? 'anon'}`,
   pendingResult: (postId: string) => `onsen:pending:${postId}`,
   springBoard: (springId: string) => `onsen:spring:${springId}`,
   draft: 'onsen:builder-draft',

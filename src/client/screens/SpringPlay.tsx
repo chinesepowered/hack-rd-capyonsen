@@ -21,9 +21,10 @@ type Props = {
   wide: boolean;
   onBack: () => void;
   onTimer: (ms: number | null) => void;
+  onTitle: (title: string, author: string) => void;
 };
 
-export function SpringPlay({ springId, me, wide, onBack, onTimer }: Props) {
+export function SpringPlay({ springId, me, wide, onBack, onTimer, onTitle }: Props) {
   const [detail, setDetail] = useState<SpringDetailResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<{ timeMs: number; moves: number; hints: number } | null>(null);
@@ -37,11 +38,12 @@ export function SpringPlay({ springId, me, wide, onBack, onTimer }: Props) {
       .spring(springId)
       .then((d) => {
         setDetail(d);
+        onTitle(d.spring.title, d.spring.author);
         setPuffs(d.spring.puffs);
         setPuffed(d.spring.puffedByMe);
       })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : 'Could not open that spring.'));
-  }, [springId]);
+  }, [springId, onTitle]);
 
   const solution = useMemo(() => (detail ? analyze(detail.puzzle).example : undefined), [detail]);
   const activeMs = useActiveTimer(detail !== null && done === null);
