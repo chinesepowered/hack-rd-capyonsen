@@ -2,259 +2,172 @@
 
 <img src="assets/icon.png" alt="A capybara with a yuzu on its head soaking in a steaming hot spring" width="160" align="right" />
 
-Every day the hot spring opens with a new group of capybara guests, each with a fussy wish.
-Seat them all so everyone is happy. One puzzle a day, the same for everyone. Regulars earn a
-streak flair, and on Sundays the spring is one that a player built.
+**A cozy daily logic puzzle inside a Reddit post: seat the capybara guests at the hot spring so every fussy wish comes true.**
 
-Capybara Onsen is a daily logic puzzle that runs inside a Reddit post, built on Reddit's
-Developer Platform (Devvit Web).
+Every day at 00:00 UTC Capybara Onsen posts a new spring to its subreddit, the same puzzle for everyone, climbing from a Gentle Monday to a Fiendish Saturday. Each spring is checked by a built-in solver to have exactly one answer that can be reasoned out without guessing, so every solve feels fair. Solvers get a result card with their time, rank and streak, post it to the pinned results thread in one tap, and earn a "♨️ 12-day soak" flair. On Sundays the daily spring is one a player built and the community voted up, credited "Built by u/name".
 
-## What it is
+**Play it:** [r/CapybaraOnsen](https://www.reddit.com/r/CapybaraOnsen/) ([spring #1](https://www.reddit.com/r/CapybaraOnsen/comments/1y9apjs/capybara_onsen_1_monday/)) · **Watch it:** [84-second video](https://youtu.be/PL5i9OUZe3E) · **App:** [developers.reddit.com/apps/capybara-onsen](https://developers.reddit.com/apps/capybara-onsen)
 
-- **Who it is for:** anyone who likes a calm, clever puzzle with their morning coffee, and the
-  community around a subreddit that wants a daily ritual to talk about.
-- **The daily spring:** at 00:00 UTC the app posts "Capybara Onsen #12: Tuesday". Every player
-  gets the same spring. Monday is Gentle and each day climbs a step (Easy, Medium, Tricky, Hard)
-  to a Fiendish Saturday; Sunday is a spring built by a player.
-- **Fair by design:** every daily spring has exactly one solution and can be solved by
-  reasoning alone, with no guessing. A built-in solver checks this before a spring is posted.
-- **Community springs:** players build their own springs from the same pools, guests and
-  wishes, and others play them and give steam puffs. Nothing is typed in free text, so nothing
-  needs moderating.
-- **Works logged out:** anyone can play. Logging in keeps your streak and puts you on the day's
-  leaderboard.
+![Solving a spring: capybaras seated in the hot pool and little pool, with every wish turned green](docs/screenshots/04-solved.png)
+
+## The problem and our solution
+
+**The problem.** A subreddit needs a reason to come back every day, and most daily games are either word games that have been done many times or puzzles that end in guessing when the clues run out. Guessing makes a bad day's score feel like luck, which kills the conversation in the comments and the streak that brings people back.
+
+**Our solution.** Capybara Onsen is a seating puzzle made for a Reddit post: one screen, a handful of guests, and wishes in plain words like "Momo sits next to Kiwi." or "No splashers in the hot pool." A constraint solver guarantees every daily spring has one solution, and a difficulty rater that solves like a person (it only uses deductions, never trial and error) sets each weekday's level. The game lives on Reddit's own surfaces: the daily post comes from the scheduler, results go into a pinned comment thread, streaks show as user flair, and players build next Sunday's spring themselves.
 
 ## How to play
 
-1. Open the post and tap **Open the onsen**.
-2. Each wish is a short sentence, like "Momo sits next to Kiwi." or "No splashers in the hot
-   pool." Tap a wish to light up the guests it is about.
-3. Drag a capybara to a seat, or tap a capybara and then a seat. Tap or long-press a capybara to
-   see its name, towel, accessory and mood.
-4. A wish turns green with a check when it comes true, and gets a dashed red outline if it is
-   broken once its guests are seated.
-5. When every guest is seated and every wish holds, the capybaras close their eyes and soak.
-6. Stuck? There are three hints, each usable once and each costing a little score: **Spot a
-   problem**, **Which pool?** and **Seat a guest**. Undo and Clear are always free.
+1. Open the post and tap **Open the onsen**. First-timers get a thirty-second, three-guest tutorial.
+2. Drag a capybara to a seat, or tap a capybara and then a seat. Tap a wish to light up the guests it is about.
+3. A wish turns green with a check when it comes true and gets a dashed outline when it is broken.
+4. When every guest is seated and every wish holds, the capybaras close their eyes and soak.
+5. Three hints (**Spot a problem**, **Which pool?**, **Seat a guest**) each cost a little score. Undo and Clear are free.
 
-**Seats:** a pool of two is a row of two corner seats; a pool of three has a corner, a middle and
-a corner seat; a pool of four is a square with two seats facing two seats "across" the water.
-Guests in the same row sit "next to" each other.
+Sixteen regular guests each have a towel (striped, dotted, checked or wavy, so color is never the only clue), an accessory and a mood. Fifteen pool layouts seat five to nine guests in pools of two, three and four seats, with "next to" and "across the water" positions.
 
-**The cast:** sixteen regulars, each with a towel (striped blue, dotted coral, checked yellow or
-wavy green), an accessory (a yuzu, a rubber duck, sunglasses, a flower, or none) and a mood
-(sleepy, splashy or chatty). Towels always have a pattern, so color is never the only clue.
+## Reddit Developer Platform features
 
-## After you solve
+| Feature | What it does in Capybara Onsen |
+| --- | --- |
+| Devvit Web with the React template (Vite, Hono, React 19, Tailwind 4) | The whole app: a Hono server and two web views built from Reddit's official template |
+| Inline and expanded entry points (`requestExpandedMode`) | A light, tap-only spring preview in the feed, and the full game in expanded mode |
+| Custom posts (`submitCustomPost`, text fallback, entry styles) | One post per day, titled "Capybara Onsen #12: Tuesday", with readable text on old Reddit and a warm loading background |
+| Scheduler (cron task at 00:00 UTC) | Generates and posts the daily spring, or picks the community's Sunday spring |
+| Redis (hashes, sorted sets, expiry) | Puzzles and solutions per post, per-day leaderboards, streaks, community springs and steam puffs |
+| App comments (`submitComment`, `distinguish`) | The pinned "Soak results go in the replies" comment on every daily post |
+| User actions (`SUBMIT_COMMENT`, `SUBSCRIBE_TO_SUBREDDIT`) | "Comment my result" posts a one-line result from the player's account; "Subscribe" joins the subreddit; both only when pressed |
+| User flair (`setUserFlair`, `removeUserFlair`) | A "♨️ N-day soak" streak flair that the app sets and clears |
+| Menu items | Two moderator tools: open today's spring now, and post a community spring now |
+| Triggers (`onAppInstall`, `onPostDelete`) | The first spring is posted on install; a deleted post's stored data is cleaned up |
+| Client effects (`showToast`, `navigateTo`, `showLoginPrompt`) | Toasts, "See your comment" after commenting, and "Log in to keep your streak" |
+| Devvit Journeys (`@devvit/analytics`) | `App.Ready`, `Journey.Start`, `Journey.Progress`, `Journey.Interaction`, `Journey.End` with `game { win, score }` |
+| Logged-out support | Anyone can play; logging in keeps the result and the streak |
 
-One result card shows your time, moves, hints, your rank among today's solvers (position and
-percentile) and your streak. From there you can:
+### Devvit Web with the React template
 
-- **Comment my result**: posts a one-line result such as
-  `♨️ Capybara Onsen #12 · 1:42 · no hints · 🔥 5` as a reply under the pinned results comment,
-  from your account, only when you press the button. A **See your comment** link then opens it.
-- **Subscribe** to the subreddit, as its own separate button.
-- See the countdown to tomorrow's spring, play community springs, or build one.
+The project started from `reddit/devvit-template-react`. `src/server` is a Hono app (`app.ts`) served by Devvit, `src/client` holds two React 19 web views, and `src/shared` is pure TypeScript game logic used by both, so the server re-checks every solve with the same rules the client shows.
 
-**Streaks** count consecutive days on which you solved that day's own post. Older posts stay
-playable but do not count. From a two-day streak the app sets your user flair to
-"♨️ 12-day soak" (only if your flair is empty or was set by the app) and clears it when the
-streak ends.
+### Inline and expanded entry points
+
+`devvit.json` declares two entry points. `splash.html` is the inline view at `tall` height: today's pools with the guests waiting, the solver count and one **Open the onsen** button, all tap-only so the feed still scrolls past it. The button calls `requestExpandedMode` to open `game.html`, where dragging, the tutorial, the builder and the result card live.
+
+### Custom posts
+
+`createDailyPost()` in `src/server/core/posts.ts` calls `reddit.submitCustomPost` with a numbered, weekday title, a `textFallback` for clients without web views, and `styles` that set the loading background for light and dark mode (`#F4E7D2` and `#2B2420`). The puzzle and its solution are stored under the post id, so older posts stay playable forever.
+
+### Scheduler
+
+The `daily-post` task runs at `0 0 * * *`. The handler in `src/server/routes/internal.ts` takes a Redis lock so a retry can never double-post, builds the spring from a seed derived from the date (`capybara-onsen:2026-12-08`), or on Sundays picks the most-puffed community spring that has not been featured, then posts it and pins the results comment.
+
+### Redis
+
+Per-post hashes hold the spring, its solution and each player's attempt. A sorted set per post ranks solvers by fewest hints and then fastest time, which gives every player a position and percentile. Streaks, community springs, puff counts and the "three shares per day" limit are hashes and counters. Per-player data expires 30 days after the player's last activity.
+
+### App comments
+
+Each daily post gets a comment from the app, distinguished and stickied: "Soak results go in the replies to this comment." Result comments reply to it, so the main thread stays free for talk about the spring.
+
+### User actions
+
+`devvit.json` asks for `asUser: ["SUBMIT_COMMENT", "SUBSCRIBE_TO_SUBREDDIT"]`. **Comment my result** posts `♨️ Capybara Onsen #12 · 1:42 · no hints · 🔥 5` from the player's own account under the pinned comment, and **See your comment** then opens it with `navigateTo`. **Subscribe** is its own button. Nothing is posted or joined without a press.
+
+### User flair
+
+From a two-day streak the app sets "♨️ 12-day soak" as the player's flair, and clears it when the streak ends. It only replaces a flair that is empty or that it set itself, and moderators keep full control through the subreddit's flair settings.
+
+### Menu items and triggers
+
+Two subreddit menu items, visible to moderators only, post today's spring early or post an extra community spring. `onAppInstall` posts today's spring the moment the app is installed, so a new community has a game straight away, and `onPostDelete` removes that post's stored data.
+
+### Client effects
+
+`showToast` confirms a saved soak, a posted result and a new subscription; `navigateTo` opens the player's posted comment; `showLoginPrompt` turns a logged-out solve into a kept streak.
+
+### Devvit Journeys
+
+`src/client/lib/journey.ts` fires `App.Ready` when the game loads, `Journey.Start` on the first committed move, `Journey.Progress` as guests are seated, `Journey.Interaction` for hints, undo and clear, and `Journey.End` with `complete` and `game { win, score }`. `src/server/routes/telemetry.ts` forwards them with `@devvit/analytics`.
+
+### Logged-out support
+
+Logged-out visitors can play every spring. Their result card offers **Log in to keep your streak**, and the solve is migrated to their account when they log in.
 
 ## Community springs
 
-Open **Community springs** from the top bar. Pick **Build a spring**:
+Players open **Community springs** and **Build a spring** in four steps: pick a pool layout, invite five to nine guests, compose wishes from the same lists the daily spring uses (or tap **Suggest a wish**), and name it from word lists ("The Sleepy Yuzu Spring"). The solver reports live whether the spring has no solution, several, or exactly one, how hard it is, and shows one seating that works. Only fair springs with exactly one solution can be shared. Others solve them and give one steam puff each, and every Sunday the most-puffed spring becomes the daily post. There is no free text anywhere, so nothing needs moderating.
 
-1. **Pools:** choose one of fifteen pool layouts (five to nine seats).
-2. **Guests:** invite five to nine capybaras.
-3. **Wishes:** compose wishes from the same lists the daily spring uses, or tap
-   **Suggest a wish**. The solver says live whether the spring has no solution, several, or
-   exactly one, and how hard it is, and shows one seating that works.
-4. **Share:** name it from word lists ("The Sleepy Yuzu Spring") and share it.
+## The puzzle engine
 
-Only springs with exactly one solution that can be reasoned out can be shared, three per
-player per day. Players who solve a spring can give it one steam puff. Every Sunday the
-most-puffed spring that has not been featured becomes the daily post, credited
-"Built by u/name", and its builder is thanked in the pinned comment.
+**Solver.** Guests are variables, seats are values, and each wish becomes a bitmask constraint. Mirror images inside a pool (a row read backwards, the four flips of a square pool) change no wish, so solutions are counted up to those symmetries and the search tries one seat per symmetry orbit.
+
+**Difficulty rater.** It solves like a person: it applies the easiest technique that makes progress (direct wishes, pair wishes, group and pool capacity reasoning, "these two guests share these two seats", then one-step what-if), adds that technique's weight, and repeats. A spring is fair when this finishes without guessing.
+
+**Generator.** It picks a layout, guests and a secret seating, asks the solver for another seating that also fits the wishes so far, adds a true wish that rules it out, then removes wishes that are no longer needed and rates the result against the weekday's band. Over a generated year the average difficulty climbs every day of the week (Mon 7.6, Tue 14.0, Wed 19.3, Thu 25.4, Fri 43.6, Sat 70.4), every spring has exactly one solution, and the slowest day generates in 0.2 s.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Reddit
+    S[Scheduler 00:00 UTC] --> SRV
+    T[Triggers: install, post delete] --> SRV
+    M[Moderator menu items] --> SRV
+    P[Daily custom post] --> IN[Inline view: splash.html]
+    IN -- requestExpandedMode --> EX[Expanded view: game.html]
+  end
+  subgraph "Devvit server (Hono)"
+    SRV[routes: api, springs, internal, telemetry]
+    SRV --> R[(Redis: springs, leaderboards, streaks, puffs)]
+    SRV --> API[Reddit API: submitCustomPost, submitComment, distinguish, setUserFlair]
+  end
+  subgraph "src/shared (client and server)"
+    SOL[Solver and difficulty rater] --- GEN[Seeded generator]
+    SOL --- WISH[Wishes, hints, scoring]
+  end
+  EX -- fetch /api --> SRV
+  EX --> SOL
+  SRV --> GEN
+  EX -- Journeys --> J[Devvit analytics]
+```
+
+```
+src/shared   game rules shared by client and server (pure TypeScript)
+  cast.ts, layout.ts, wishes.ts   guests, pools and seats, wish types and live status
+  solver.ts, generator.ts         uniqueness up to mirror images, difficulty, seeded daily springs
+  hints.ts, scoring.ts            the three hints, score, rank, share line, streaks, flair text
+src/server   Hono app on Devvit: routes/api.ts, springs.ts, telemetry.ts, internal.ts; core/ storage and Reddit calls
+src/client   React 19 + Tailwind 4: splash.html (inline), game.html (expanded); art/ in SVG, sounds in Web Audio
+harness      local stand-in for Reddit that runs the real client and server
+tests        Vitest unit tests and Playwright end-to-end tests
+```
 
 ## For moderators
 
-- **Install** the app on your subreddit. On install it posts today's spring right away; after
-  that a scheduled task posts the new spring every day at 00:00 UTC.
-- **Menu items** (subreddit menu, moderators only):
-  - *Capybara Onsen: open today's spring now* posts today's spring if it is not up yet, or takes
-    you to it.
-  - *Capybara Onsen: post a community spring now* posts the most-puffed unused community spring
-    as an extra post (it does not count toward streaks).
-- **Flair:** for the streak flair to show, user flair must be enabled in your subreddit and the
-  app account needs permission to manage flair. Without it the game works the same and keeps the
-  streak in the app.
-- **Data:** the app stores puzzles, per-post results and leaderboards, streaks, and community
-  springs in its own Redis space for your subreddit. Per-player data expires 30 days after the
-  player's last activity. Deleting a post deletes its stored data.
+Install the app on a subreddit and it posts today's spring right away, then a new one every day at 00:00 UTC. For the streak flair, enable user flair in the subreddit's settings. Deleting a post deletes its stored data.
 
----
+## Run it locally
 
-## For developers
-
-The rest of this file is about running and changing the code.
-
-### Requirements
-
-- Node 24 (see `.nvmrc`) and pnpm 10.
-- `pnpm install`
-
-### Run it locally: the harness
-
-You cannot log in to Reddit from automation, so the project ships a local harness:
+Requires Node 24 and pnpm 10.
 
 ```bash
+pnpm install
 pnpm harness
 ```
 
-Then open http://127.0.0.1:7474/. The harness:
-
-- serves the real client entry points (`src/client/splash.html` and `game.html`) with
-  `@devvit/web/client` swapped for a stand-in that reads a fake post and user from the URL
-  (`?post=t3_...&user=alice|bob|carol|keeper|anon&mode=inline|expanded`);
-- runs the real Hono server routes against an in-memory Redis (only the commands the app uses),
-  a fake Reddit API (posts, comments, flair, subscriptions) and a per-request context;
-- fakes the clock with `@sinonjs/fake-timers` so you can jump to the next day;
-- has a control panel: switch players or log out, run the midnight scheduler, use the moderator
-  menu items, seed community springs, move the clock, and watch Journeys events, comments and
-  flair changes.
-
-Set `HARNESS_NOW=2026-12-12T09:00:00Z` to start on a given day and `PORT` to change the port.
-
-### Tests and checks
+Open http://127.0.0.1:7474/. The harness serves the real client entry points with a stand-in for `@devvit/web/client`, runs the real Hono routes against an in-memory Redis and a fake Reddit API, fakes the clock so you can jump to the next day, and has a control panel to switch players, run the midnight scheduler and use the moderator menu.
 
 ```bash
 pnpm check
 ```
 
-runs the type check, ESLint (with no type casts allowed), a text check (no em dashes, nothing
-that looks like an API key), the unit tests and the production build. Separately:
+runs the type check, ESLint, the unit tests (the solver against brute force on random springs, the generator over several weeks, hints, scoring, streaks across the new year) and the production build. `pnpm test:e2e` runs the Playwright suite at 390x844 and 1280x800: the tutorial, a full daily solve, hints, the result card, a second day's streak and flair, building and puffing a community spring, the Sunday feature, logged-out play, 44 px touch targets and keyboard play.
 
-```bash
-pnpm test:e2e
-```
+To deploy: `pnpm devvit:login`, `pnpm devvit:upload`, then `pnpm devvit:playtest`.
 
-starts the harness on port 7475 and runs the Playwright suite at 390x844 and 1280x800.
+## Built with
 
-- **Unit tests** (`tests/unit`, Vitest): the solver against brute force on random springs,
-  mirror-image counting, live wish status, the difficulty rating, the generator's guarantees
-  over several weeks, hints, scoring, streaks across the new year, and input validation.
-- **End-to-end tests** (`tests/e2e`, Playwright): the first-visit tutorial, a full daily solve,
-  hints, undo and clear, the result card (comment and subscribe), a second visit the next day
-  (streak and flair), building, sharing, solving and puffing a community spring, the Sunday
-  feature, the inline view, logged-out play and login, fitting the viewport with 44 px targets
-  (also on the busiest Saturday and on a shorter phone, where only the wish list may scroll),
-  keyboard play and reduced motion.
+Devvit Web 0.15, Reddit API, Redis, Devvit Scheduler, Devvit Journeys, React 19, TypeScript, Tailwind CSS 4, Vite 8, Hono, Web Audio, SVG, Vitest, Playwright. The demo video's narration uses ElevenLabs.
 
-### Architecture
+## Credits and license
 
-```
-src/shared   game rules shared by client and server (pure TypeScript)
-  cast.ts        the sixteen capybaras and their traits
-  layout.ts      pools, seats, next-to / across geometry, layout presets
-  wishes.ts      wish types, sentences, live status, validation
-  solver.ts      constraint solver: uniqueness up to mirror images, difficulty rating
-  generator.ts   seeded daily generator and weekday difficulty plans
-  hints.ts       the three hints
-  scoring.ts     score, rank key, share line, streaks, flair text
-src/server   Hono app (app.ts) served by index.ts on Devvit
-  routes/api.ts        /api/init, start, hint, solve, migrate, comment, subscribe
-  routes/springs.ts    /api/springs (list, detail, submit, puff, solve)
-  routes/telemetry.ts  /api/telemetry/journey/* for Devvit Journeys
-  routes/internal.ts   scheduler, moderator menu items, install and post-delete triggers
-  core/                Redis keys and storage, posts, flair, community springs, gameplay
-src/client   React 19 + Tailwind 4
-  splash.html    inline feed view (light, tap-only)
-  game.html      expanded view: tutorial, daily spring, community springs, builder
-  art/           capybaras, pools and icons drawn in SVG
-  game/          board (drag and tap), wishes, result card, sizing
-  lib/           API calls, Web Audio sounds, Journeys, storage
-harness      local stand-in for Reddit (see above), plus stage pages for the video
-tests        unit and end-to-end tests
-```
-
-**The solver.** Guests are variables, seats are values, and each wish becomes a bitmask
-constraint. Mirror images inside a pool (a row read backwards, the four flips of a square pool)
-change no wish, so solutions are counted up to those symmetries, and the search only tries one
-seat per symmetry orbit. The difficulty rater solves like a person: it applies the easiest
-technique that makes progress (direct wishes, pair wishes, group and pool capacity reasoning,
-"these two guests share these two seats", then one-step what-if), adds that technique's weight,
-and repeats. A spring is fair when this finishes without guessing.
-
-**The daily post.** `devvit.json` schedules `/internal/scheduler/daily-post` at `0 0 * * *`.
-The handler takes a lock in Redis, builds the spring from a seed derived from the date
-(`capybara-onsen:2026-12-08`), or on Sundays picks the most-puffed unused community spring,
-creates the post with `reddit.submitCustomPost`, stores the puzzle and its solution under the
-post id (so old posts keep their spring), and pins a results comment that score comments reply
-to. The generator picks a layout, guests and a secret seating, then repeatedly asks the solver
-for another seating that also fits the wishes so far and adds a true wish that rules it out,
-then drops wishes that are no longer needed and rates the result against the weekday's band.
-
-**Scores and streaks.** The server times each solve (capped by the time since the player
-started), ranks by fewest hints and then fastest time in a sorted set, and only counts a solve
-toward the streak if the post is that day's own daily post.
-
-**Journeys.** The client fires `App.Ready`, `Journey.Start` on the first committed move,
-`Journey.Progress` as guests are seated, `Journey.Interaction` for hints, undo and clear, and
-`Journey.End` with `complete` and `game { win, score }`.
-
-### Demo video and stills
-
-`demo/video.mp4` (1:24) and `docs/screenshots/` are recorded from the harness. With the
-harness running on port 7474:
-
-```bash
-pnpm demo:tts
-```
-
-```bash
-pnpm demo:sfx
-```
-
-```bash
-pnpm demo:record
-```
-
-```bash
-pnpm demo:assemble
-```
-
-```bash
-pnpm demo:stills
-```
-
-`demo:tts` renders the narration in `demo/narration.json` with ElevenLabs voice Jessica
-(`ELEVENLABS_API_KEY` in a git-ignored `.env`), caches clips and refuses to pass 6,000
-characters. `demo:record` drives a 1920x1080 stage page with a phone frame through the whole
-game; `demo:assemble` encodes 30 fps H.264 and mixes the narration with the game's own sounds.
-
-### Deploying (project owner)
-
-These need a Reddit login and are never run by automation:
-
-```bash
-pnpm devvit:login
-```
-
-```bash
-pnpm devvit:upload
-```
-
-```bash
-pnpm devvit:playtest
-```
-
-See `docs/needs-user.md` for the remaining steps that need the owner.
-
-### More
-
-- `docs/build-log.md`: decisions and problems
-- `docs/needs-user.md`: what needs the owner or a Reddit login
-- `docs/feedback.md`: Devvit friction log
-- `docs/devpost.md`: the Devpost submission text
-- `docs/CREDITS.md`: fonts, libraries and licenses
+Fonts, libraries and licenses are listed in [docs/CREDITS.md](docs/CREDITS.md). Every capybara, pool and sound is made in code. Licensed under BSD-3-Clause ([LICENSE](LICENSE)).

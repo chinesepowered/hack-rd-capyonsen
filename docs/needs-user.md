@@ -3,6 +3,11 @@
 Only things that need the owner or a Reddit login. Newest first. Everything else is done and
 tested in the local harness.
 
+## 2026-11-30 (owner session)
+
+- Done: `devvit login` as u/chinanyc; app uploaded (v0.0.1); public home subreddit created and the app installed there (day #1 posted on install); playtest subreddit created by Devvit; demo video on YouTube; README and docs/devpost.md updated with the live links.
+- Do **not** run `devvit publish` during the hackathon: the rules ask entrants to upload and playtest only, and publish after it ends.
+
 ## 2026-11-16
 
 ### Before the deadline (Dec 7)
